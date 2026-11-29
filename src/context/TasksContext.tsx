@@ -4,6 +4,7 @@ import { initialTasks, type Task } from '../data/tasks';
 type TasksValue = {
   tasks: Task[];
   addTask: (title: string, notes: string) => void;
+  deleteTask: (id: number) => void;
 };
 
 const TasksContext = createContext<TasksValue | null>(null);
@@ -19,8 +20,14 @@ export function TasksProvider({ children }: { children: ReactNode }) {
     setTasks((current) => [task, ...current]);
   }
 
+  function deleteTask(id: number) {
+    setTasks((current) => current.filter((task) => task.id !== id));
+  }
+
   return (
-    <TasksContext.Provider value={{ tasks, addTask }}>{children}</TasksContext.Provider>
+    <TasksContext.Provider value={{ tasks, addTask, deleteTask }}>
+      {children}
+    </TasksContext.Provider>
   );
 }
 
