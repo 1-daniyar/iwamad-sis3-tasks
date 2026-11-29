@@ -4,11 +4,16 @@ import { colors } from '../theme';
 
 type Props = {
   task: Task;
+  onPress: () => void;
 };
 
-export default function TaskRow({ task }: Props) {
+export default function TaskRow({ task, onPress }: Props) {
   return (
-    <Pressable style={({ pressed }) => [styles.card, pressed && styles.cardPressed]}>
+    <Pressable
+      accessibilityRole="button"
+      onPress={onPress}
+      style={({ pressed }) => [styles.card, pressed && styles.cardPressed]}
+    >
       <Text style={styles.title}>{task.title}</Text>
       {task.notes !== '' && (
         <Text style={styles.notes} numberOfLines={1}>
