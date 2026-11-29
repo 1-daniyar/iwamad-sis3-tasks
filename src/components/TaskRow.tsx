@@ -1,5 +1,6 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text } from 'react-native';
 import Swipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
+import Animated, { FadeIn, SlideOutLeft } from 'react-native-reanimated';
 import type { Task } from '../data/tasks';
 import { colors } from '../theme';
 
@@ -11,7 +12,11 @@ type Props = {
 
 export default function TaskRow({ task, onPress, onDelete }: Props) {
   return (
-    <View style={styles.row}>
+    <Animated.View
+      entering={FadeIn.duration(400)}
+      exiting={SlideOutLeft.duration(300)}
+      style={styles.row}
+    >
       <Swipeable
         friction={2}
         rightThreshold={40}
@@ -39,7 +44,7 @@ export default function TaskRow({ task, onPress, onDelete }: Props) {
           )}
         </Pressable>
       </Swipeable>
-    </View>
+    </Animated.View>
   );
 }
 

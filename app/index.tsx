@@ -1,5 +1,6 @@
-import { FlatList, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
+import Animated, { LinearTransition } from 'react-native-reanimated';
 import Button from '../src/components/Button';
 import TaskRow from '../src/components/TaskRow';
 import { useTasks } from '../src/context/TasksContext';
@@ -14,7 +15,9 @@ export default function TaskListScreen() {
         <Button label="+ New task" onPress={() => router.push('/tasks/new')} />
       </View>
       <Text style={styles.hint}>Swipe a task to the left to delete it.</Text>
-      <FlatList
+      <Animated.FlatList
+        // The other rows move smoothly when a task is added or deleted.
+        itemLayoutAnimation={LinearTransition}
         data={tasks}
         keyExtractor={(task) => String(task.id)}
         renderItem={({ item }) => (
