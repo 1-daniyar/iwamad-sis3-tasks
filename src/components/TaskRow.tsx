@@ -67,7 +67,7 @@ const styles = StyleSheet.create({
     marginLeft: 8,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: 10,
+    borderRadius: 12,
     backgroundColor: colors.danger,
   },
   actionPressed: { backgroundColor: colors.dangerPressed },
